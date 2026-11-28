@@ -26,7 +26,6 @@ import {
   X,
 } from "@/icons";
 import { clearSession, isProUser, type NotificationItem } from "@/lib/api";
-import { AccessibilityFloatingWidget, HeaderThemeA11yBar } from "@/components/startin/AccessibilityControls";
 import { VerifiedProBadge } from "@/components/startin/PlanComponents";
 import {
   NAV_ITEMS_ADMIN,
@@ -136,7 +135,6 @@ export function AuthShell({
           {children}
         </div>
       </section>
-      <AccessibilityFloatingWidget />
     </div>
   );
 }
@@ -438,7 +436,6 @@ export function AppShell({
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            <HeaderThemeA11yBar />
             <div
               className="relative"
               onMouseEnter={handleNotifMouseEnter}

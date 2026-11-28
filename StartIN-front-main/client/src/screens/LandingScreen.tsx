@@ -22,7 +22,6 @@ import {
   X,
   Zap,
 } from "@/icons";
-import { AccessibilityFloatingWidget } from "@/components/startin/AccessibilityControls";
 import type { AccountType, Screen } from "@/types/startin";
 
 export function LandingScreen({
@@ -879,7 +878,6 @@ export function LandingScreen({
           </div>
         </div>
       </footer>
-      <AccessibilityFloatingWidget />
     </div>
   );
 }
