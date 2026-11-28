@@ -525,7 +525,7 @@ export default function Home() {
         ...opp,
         short: opp.shortDescription || opp.short || opp.description,
         match: matched?.matchScore ?? computeAuditedClientMatchScore(profile, opp),
-        meta: opp.meta || opp.metaInfo || "Prazo 15/10/2026 · Brasil · Remoto",
+        meta: opp.meta || opp.metaInfo || "Inscrições abertas · Brasil · Remoto",
       });
     } catch {}
     go("opportunity");

@@ -776,3 +776,91 @@ export async function detectBrowserCityState(): Promise<string> {
 
   return "";
 }
+
+const PT_MONTH_MAP: Record<string, number> = {
+  janeiro: 1, jan: 1, january: 1,
+  fevereiro: 2, fev: 2, february: 2, feb: 2,
+  marco: 3, mar: 3, march: 3,
+  abril: 4, abr: 4, april: 4, apr: 4,
+  maio: 5, mai: 5, may: 5,
+  junho: 6, jun: 6, june: 6,
+  julho: 7, jul: 7, july: 7,
+  agosto: 8, ago: 8, august: 8, aug: 8,
+  setembro: 9, set: 9, september: 9, sep: 9, sept: 9,
+  outubro: 10, out: 10, october: 10, oct: 10,
+  novembro: 11, nov: 11, november: 11,
+  dezembro: 12, dez: 12, december: 12, dec: 12,
+};
+
+export function isOpportunityExpiredClient(
+  meta?: string | null,
+  title?: string | null,
+  status?: string | null
+): boolean {
+  const norm = (v?: string | null) =>
+    (v || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+
+  const statusNorm = norm(status);
+  if (statusNorm === "encerrada" || statusNorm === "encerrado" || statusNorm === "expirada") {
+    return true;
+  }
+
+  const metaNorm = norm(meta);
+  const titleNorm = norm(title);
+  if (
+    /encerrad|resultado publicado|resultado final|expirad|cancelad|suspens|referente a 5/.test(metaNorm) ||
+    /pre-aprovadas|resultado final|5a edicao - 2025/.test(titleNorm)
+  ) {
+    return true;
+  }
+
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  let latestMs: number | null = null;
+  const pushDate = (y: number, m: number, d: number) => {
+    const dt = new Date(y, m - 1, d);
+    if (dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d) {
+      const ms = dt.getTime();
+      if (latestMs === null || ms > latestMs) latestMs = ms;
+    }
+  };
+
+  const collectMatches = (re: RegExp, onMatch: (m: RegExpExecArray) => void) => {
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(metaNorm)) !== null) {
+      onMatch(m);
+    }
+  };
+
+  collectMatches(/\b(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})\b/g, (m) => {
+    const yr = m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3]);
+    pushDate(yr, Number(m[2]), Number(m[1]));
+  });
+  collectMatches(/\b(20\d{2})-(\d{2})-(\d{2})\b/g, (m) => {
+    pushDate(Number(m[1]), Number(m[2]), Number(m[3]));
+  });
+  const monthKeys = Object.keys(PT_MONTH_MAP).join("|");
+  collectMatches(
+    new RegExp(`(?:\\d{1,2}\\s*(?:a|ate|-|–)\\s*)?(\\d{1,2})\\s*(?:de\\s+)?(${monthKeys})\\s*(?:de\\s+)?(20\\d{2})`, "g"),
+    (m) => {
+      const mon = PT_MONTH_MAP[m[2]];
+      if (mon) pushDate(Number(m[3]), mon, Number(m[1]));
+    }
+  );
+
+  if (latestMs !== null) {
+    return latestMs < todayStart;
+  }
+  if (!metaNorm.includes("continu")) {
+    const years: number[] = [];
+    collectMatches(/\b(20\d{2})\b/g, (m) => years.push(Number(m[1])));
+    if (years.length > 0 && Math.max(...years) < now.getFullYear()) {
+      return true;
+    }
+  }
+  return false;
+}

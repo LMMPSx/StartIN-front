@@ -22,6 +22,7 @@ import {
   X,
   Zap,
 } from "@/icons";
+import { AccessibilityFloatingWidget } from "@/components/startin/AccessibilityControls";
 import type { AccountType, Screen } from "@/types/startin";
 
 export function LandingScreen({
@@ -38,52 +39,56 @@ export function LandingScreen({
     go("signup");
   };
 
+  const topBarTypography =
+    "font-['DM_Sans',sans-serif] text-[13px] xl:text-[14px] font-black tracking-[-.03em] text-[#111827] whitespace-nowrap";
+
   return (
     <div className="min-h-screen bg-[#0d121f] text-white selection:bg-[#FEC908] selection:text-[#111827]">
       {/* =====================================================================
-          HEADER FIXO / NAVEGAÇÃO SUPERIOR (INVERTIDA / CLARA)
+          HEADER FIXO / NAVEGAÇÃO SUPERIOR (LOGO + TEXTOS À ESQUERDA · AÇÕES À DIREITA)
       ===================================================================== */}
       <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-md shadow-xs">
-        <div className="mx-auto flex h-20 max-w-[1240px] items-center justify-between px-5 md:px-8">
-          <div className="flex items-center gap-8">
+        <div className="flex h-20 w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-6 lg:gap-8">
             <button
+              type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="flex items-center gap-3 transition hover:opacity-90"
+              className="flex shrink-0 items-center gap-3 transition hover:opacity-90"
             >
               <Logo />
             </button>
 
-            <nav className="hidden items-center gap-7 text-xs font-bold text-slate-600 md:flex">
-              <a href="#historia" className="transition hover:text-[#111827]">
-                História & Propósito
+            <nav className="hidden items-center gap-5 xl:gap-7 lg:flex">
+              <a href="#historia" className={`${topBarTypography} transition hover:text-[#b45309]`}>
+                História &amp; Propósito
               </a>
-              <a href="#diferenciais" className="transition hover:text-[#111827]">
+              <a href="#diferenciais" className={`${topBarTypography} transition hover:text-[#b45309]`}>
                 Diferenciais
               </a>
-              <a href="#como-funciona" className="transition hover:text-[#111827]">
+              <a href="#como-funciona" className={`${topBarTypography} transition hover:text-[#b45309]`}>
                 Como Funciona
               </a>
-              <a href="#vitrine" className="transition hover:text-[#111827]">
+              <a href="#vitrine" className={`${topBarTypography} transition hover:text-[#b45309]`}>
                 Vitrine de Oportunidades
               </a>
-              <a href="#planos" className="transition hover:text-[#111827]">
-                Planos & Assinatura
+              <a href="#planos" className={`${topBarTypography} transition hover:text-[#b45309]`}>
+                Planos &amp; Assinatura
               </a>
             </nav>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => go("login")}
-              className="rounded-xl px-4 py-2.5 text-xs font-bold text-slate-700 transition hover:bg-slate-100 hover:text-slate-900"
+              className={`${topBarTypography} rounded-xl px-3.5 py-2.5 transition hover:bg-slate-100`}
             >
               Fazer login
             </button>
             <button
               type="button"
               onClick={() => handleStartSignup("STARTUP")}
-              className="flex items-center gap-2 rounded-xl bg-[#FEC908] px-4 py-2.5 text-xs font-extrabold text-[#111827] shadow-xs transition hover:bg-[#fed338] hover:shadow-sm"
+              className={`${topBarTypography} flex items-center gap-2 rounded-xl bg-[#FEC908] px-4 py-2.5 shadow-xs transition hover:bg-[#fed338] hover:shadow-sm`}
             >
               Cadastre-se <ArrowRight size={14} />
             </button>
@@ -572,14 +577,14 @@ export function LandingScreen({
                   <span className="text-xs font-extrabold text-gray-300">Ecossistema</span>
                 </div>
                 <h3 className="mt-4 text-sm font-extrabold text-white">
-                  Startup Connect Recife 2026
+                  Gramado Summit 2027
                 </h3>
                 <p className="mt-2 text-xs text-gray-400 line-clamp-3">
-                  Rodadas de negócios, pitches para investidores e conexão direta entre corporações e startups de tecnologia no Porto Digital.
+                  Rodadas de negócios, batalha de startups, investidores de Venture Capital e conexão direta com grandes empresas em Gramado/RS.
                 </p>
               </div>
               <div className="mt-5 border-t border-white/10 pt-3 text-[11px] text-gray-400">
-                Recife, PE · Presencial · Porto Digital
+                5 a 7 de Maio de 2027 · Gramado, RS
               </div>
             </div>
           </div>
@@ -874,6 +879,7 @@ export function LandingScreen({
           </div>
         </div>
       </footer>
+      <AccessibilityFloatingWidget />
     </div>
   );
 }

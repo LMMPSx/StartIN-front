@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Check, ExternalLink, Heart, Trash2 } from "@/ico
 import { BackButton, PageTitle, PrimaryButton } from "@/components/startin/CommonUI";
 import { api, type MatchItem } from "@/lib/api";
 import type { Screen } from "@/types/startin";
-import { formatOppType } from "@/utils/formatters";
+import { formatOppType, isOpportunityExpiredClient } from "@/utils/formatters";
 import {
   getLocalSavedOpportunities,
   removeOpportunityLocally,
@@ -45,9 +45,12 @@ export function Matches({
       .getMatches(startupId)
       .then((res) => {
         if (Array.isArray(res)) {
-          setMatchesList(res);
-          if (res.length > 0) {
-            matchesScreenCache.set(cacheKey, { items: res, cachedDate: todayKey });
+          const activeMatches = res.filter(
+            (m) => !isOpportunityExpiredClient(m.opportunityMeta, m.opportunityTitle)
+          );
+          setMatchesList(activeMatches);
+          if (activeMatches.length > 0) {
+            matchesScreenCache.set(cacheKey, { items: activeMatches, cachedDate: todayKey });
           }
         }
       })

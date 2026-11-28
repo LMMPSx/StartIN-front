@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ChevronDown, ChevronRight, Eye, EyeOff, MapPin, Sparkles } from "@/icons";
+import { AlertTriangle, ArrowLeft, ArrowRight, ChevronDown, ChevronRight, Eye, EyeOff, MapPin, Sparkles, X } from "@/icons";
 import type { OpportunityItem } from "@/lib/api";
 import { ProMemberBadge } from "@/components/startin/PlanComponents";
 import {
@@ -614,6 +614,101 @@ export function AiPromptTutorialGuide({
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+export function DeleteAccountModal({
+  open,
+  loading = false,
+  error = "",
+  onCancel,
+  onConfirm,
+}: {
+  open: boolean;
+  loading?: boolean;
+  error?: string;
+  onCancel: () => void;
+  onConfirm: () => void;
+}) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !loading) onCancel();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, loading, onCancel]);
+
+  if (!open) return null;
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="delete-account-modal-title"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+      onClick={() => !loading && onCancel()}
+    >
+      <div
+        className="w-full max-w-md rounded-2xl border border-[#e2e7eb] bg-white p-6 shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#d71920]">
+              <AlertTriangle size={22} />
+            </div>
+            <div>
+              <h3
+                id="delete-account-modal-title"
+                className="text-base font-extrabold text-[#111827]"
+              >
+                Confirmar exclusão da conta
+              </h3>
+              <p className="mt-0.5 text-xs text-[#64748b]">Esta ação é permanente</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            disabled={loading}
+            onClick={onCancel}
+            aria-label="Fechar confirmação"
+            className="rounded-lg p-1 text-gray-400 hover:bg-gray-100 hover:text-[#111827]"
+          >
+            <X size={16} />
+          </button>
+        </div>
+
+        <p className="mt-4 text-xs leading-5 text-[#475569]">
+          Tem certeza de que deseja excluir sua conta e todos os dados vinculados do perfil na StartIn? Após confirmar, suas informações não poderão ser recuperadas.
+        </p>
+
+        {error && (
+          <div className="mt-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-bold text-red-700">
+            {error}
+          </div>
+        )}
+
+        <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
+          <button
+            type="button"
+            disabled={loading}
+            onClick={onCancel}
+            className="rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-xs font-bold text-[#111827] hover:bg-gray-50 disabled:opacity-50"
+          >
+            Cancelar
+          </button>
+          <button
+            type="button"
+            disabled={loading}
+            onClick={onConfirm}
+            className="rounded-lg bg-[#d71920] px-5 py-2.5 text-xs font-extrabold text-white shadow-xs hover:bg-[#b8141a] disabled:opacity-60"
+          >
+            {loading ? "Excluindo conta..." : "Sim, excluir minha conta"}
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

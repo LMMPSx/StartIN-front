@@ -1,0 +1,357 @@
+/* =========================================================================
+   StartIn — Acessibilidade (Zoom + Alto Contraste) & Modo Escuro Global
+   ========================================================================= */
+
+:root {
+  --startin-zoom: 1;
+}
+
+/* Escalamento proporcional via rem para toda a interface */
+html {
+  font-size: calc(16px * var(--startin-zoom, 1));
+}
+
+/* Quando zoom > 100%, garante que micro-textos em px fixos também ampliem */
+html[data-zoom-active="true"] [class~="text-[9px]"],
+html[data-zoom-active="true"] [class~="text-[9.5px]"],
+html[data-zoom-active="true"] [class~="text-[10px]"] {
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+
+html[data-zoom-active="true"] [class~="text-[10.5px]"],
+html[data-zoom-active="true"] [class~="text-[11px]"] {
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+html[data-zoom-active="true"] [class~="text-[12px]"] {
+  font-size: 0.85rem;
+}
+
+/* Foco visível acessível para navegação por teclado e baixa visão */
+*:focus-visible {
+  outline: 2.5px solid #FEC908;
+  outline-offset: 2px;
+}
+
+/* =========================================================================
+   MODO ESCURO (DARK MODE)
+   ========================================================================= */
+html.dark:not(.a11y-high-contrast) {
+  color-scheme: dark;
+  --background: #0b1120;
+  --background-auth: #0b1120;
+  --foreground: #f1f5f9;
+  --card: #111827;
+  --card-foreground: #f1f5f9;
+  --popover: #111827;
+  --popover-foreground: #f1f5f9;
+  --primary: #FEC908;
+  --primary-foreground: #111827;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --border: #243044;
+  --border-subtle: #1e293b;
+  --input: #334155;
+  --shadow-auth-card: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+html.dark:not(.a11y-high-contrast) body,
+html.dark:not(.a11y-high-contrast) .startin-app-shell {
+  background-color: #0b1120;
+  color: #f1f5f9;
+}
+
+html.dark:not(.a11y-high-contrast) .startin-sidebar {
+  background-color: #070b14;
+  border-right-color: #1e293b;
+}
+
+html.dark:not(.a11y-high-contrast) .startin-header,
+html.dark:not(.a11y-high-contrast) header[class*="bg-white"] {
+  background-color: rgba(17, 24, 39, 0.94);
+  border-color: #243044;
+  color: #f8fafc;
+}
+
+/* Cards, painéis e modais que usavam bg-white no modo claro */
+html.dark:not(.a11y-high-contrast) [class~="bg-white"]:not(.startin-keep-light),
+html.dark:not(.a11y-high-contrast) [class~="bg-[#ffffff]"]:not(.startin-keep-light),
+html.dark:not(.a11y-high-contrast) [class~="bg-white/95"],
+html.dark:not(.a11y-high-contrast) .startin-stat-card,
+html.dark:not(.a11y-high-contrast) .startin-opp-card,
+html.dark:not(.a11y-high-contrast) .startin-auth-card,
+html.dark:not(.a11y-high-contrast) .startin-auth-hero {
+  background-color: #111827;
+  border-color: #243044;
+  color: #f1f5f9;
+}
+
+/* Superfícies sutis / secundárias */
+html.dark:not(.a11y-high-contrast) [class~="bg-gray-50"],
+html.dark:not(.a11y-high-contrast) [class~="bg-slate-50"],
+html.dark:not(.a11y-high-contrast) [class~="bg-gray-100"],
+html.dark:not(.a11y-high-contrast) [class~="bg-slate-100"],
+html.dark:not(.a11y-high-contrast) [class~="bg-[#f8fafc]"],
+html.dark:not(.a11y-high-contrast) [class~="bg-[#f9fafb]"],
+html.dark:not(.a11y-high-contrast) [class~="bg-[#fcfdfe]"],
+html.dark:not(.a11y-high-contrast) [class~="bg-[#f3f6f8]"],
+html.dark:not(.a11y-high-contrast) [class~="bg-[#f3f5f6]"],
+html.dark:not(.a11y-high-contrast) [class~="bg-[#f9fbfc]"],
+html.dark:not(.a11y-high-contrast) [class~="bg-[#f2f5f7]"],
+html.dark:not(.a11y-high-contrast) [class~="bg-[#fffdf5]"],
+html.dark:not(.a11y-high-contrast) [class~="bg-[#fffdf4]"],
+html.dark:not(.a11y-high-contrast) [class~="from-white"] {
+  background-color: #1a2335;
+  border-color: #2c3a52;
+  color: #e2e8f0;
+  --tw-gradient-from: #0f172a;
+  --tw-gradient-via: #111827;
+  --tw-gradient-to: #0b1120;
+}
+
+/* Inputs, selects e textareas */
+html.dark:not(.a11y-high-contrast) .startin-input,
+html.dark:not(.a11y-high-contrast) .startin-textarea,
+html.dark:not(.a11y-high-contrast) input:not([type="checkbox"]):not([type="radio"]),
+html.dark:not(.a11y-high-contrast) textarea,
+html.dark:not(.a11y-high-contrast) select {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+html.dark:not(.a11y-high-contrast) input::placeholder,
+html.dark:not(.a11y-high-contrast) textarea::placeholder {
+  color: #64748b;
+}
+
+/* Textos escuros convertidos para claro no Modo Escuro */
+html.dark:not(.a11y-high-contrast) [class~="text-[#111827]"],
+html.dark:not(.a11y-high-contrast) [class~="text-[#123b62]"],
+html.dark:not(.a11y-high-contrast) [class~="text-[#203754]"],
+html.dark:not(.a11y-high-contrast) [class~="text-[#244766]"],
+html.dark:not(.a11y-high-contrast) [class~="text-[#284a67]"],
+html.dark:not(.a11y-high-contrast) [class~="text-black"],
+html.dark:not(.a11y-high-contrast) [class~="text-gray-900"],
+html.dark:not(.a11y-high-contrast) [class~="text-gray-800"],
+html.dark:not(.a11y-high-contrast) [class~="text-slate-900"],
+html.dark:not(.a11y-high-contrast) [class~="text-slate-800"],
+html.dark:not(.a11y-high-contrast) .startin-field-label {
+  color: #f8fafc;
+}
+
+html.dark:not(.a11y-high-contrast) [class~="text-gray-700"],
+html.dark:not(.a11y-high-contrast) [class~="text-slate-700"],
+html.dark:not(.a11y-high-contrast) [class~="text-[#486680]"],
+html.dark:not(.a11y-high-contrast) [class~="text-[#50697f]"],
+html.dark:not(.a11y-high-contrast) [class~="text-[#557086]"] {
+  color: #cbd5e1;
+}
+
+html.dark:not(.a11y-high-contrast) [class~="text-gray-600"],
+html.dark:not(.a11y-high-contrast) [class~="text-gray-500"],
+html.dark:not(.a11y-high-contrast) [class~="text-slate-600"],
+html.dark:not(.a11y-high-contrast) [class~="text-slate-500"],
+html.dark:not(.a11y-high-contrast) [class~="text-[#64748b]"],
+html.dark:not(.a11y-high-contrast) [class~="text-[#657582]"],
+html.dark:not(.a11y-high-contrast) [class~="text-[#687681]"],
+html.dark:not(.a11y-high-contrast) [class~="text-[#768692]"],
+html.dark:not(.a11y-high-contrast) [class~="text-[#788691]"],
+html.dark:not(.a11y-high-contrast) [class~="text-[#7a8792]"],
+html.dark:not(.a11y-high-contrast) [class~="text-[#7d8a95]"],
+html.dark:not(.a11y-high-contrast) [class~="text-[#82909a]"],
+html.dark:not(.a11y-high-contrast) [class~="text-[#8e9aa4]"] {
+  color: #94a3b8;
+}
+
+/* Bordas suaves para tema escuro */
+html.dark:not(.a11y-high-contrast) [class~="border-gray-200"],
+html.dark:not(.a11y-high-contrast) [class~="border-gray-300"],
+html.dark:not(.a11y-high-contrast) [class~="border-gray-100"],
+html.dark:not(.a11y-high-contrast) [class~="border-slate-200"],
+html.dark:not(.a11y-high-contrast) [class~="border-slate-300"],
+html.dark:not(.a11y-high-contrast) [class~="border-[#e2e7eb]"],
+html.dark:not(.a11y-high-contrast) [class~="border-[#e2e8f0]"],
+html.dark:not(.a11y-high-contrast) [class~="border-[#e3e8ec]"],
+html.dark:not(.a11y-high-contrast) [class~="border-[#e4e8ec]"],
+html.dark:not(.a11y-high-contrast) [class~="border-[#e5e7eb]"],
+html.dark:not(.a11y-high-contrast) [class~="border-[#e8edf0]"],
+html.dark:not(.a11y-high-contrast) [class~="border-[#edf0f2]"],
+html.dark:not(.a11y-high-contrast) [class~="border-[#edf1f4]"],
+html.dark:not(.a11y-high-contrast) [class~="border-[#d9e1e7]"] {
+  border-color: #273449;
+}
+
+/* Botões primários escuros ganham destaque de borda/elevação sobre cards escuros */
+html.dark:not(.a11y-high-contrast) .startin-btn-primary {
+  background-color: #FEC908;
+  color: #111827;
+}
+
+html.dark:not(.a11y-high-contrast) .startin-btn-primary:hover {
+  background-color: #fed338;
+  color: #111827;
+}
+
+html.dark:not(.a11y-high-contrast) .startin-btn-secondary {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+html.dark:not(.a11y-high-contrast) .startin-btn-secondary:hover {
+  border-color: #FEC908;
+  background-color: #273449;
+}
+
+html.dark:not(.a11y-high-contrast) .startin-sidebar [class~="bg-white"] {
+  background-color: #FEC908;
+  color: #111827;
+}
+
+/* Preserva texto escuro em selos/botões amarelos e badges pastéis */
+html.dark:not(.a11y-high-contrast) [class~="bg-[#FEC908]"],
+html.dark:not(.a11y-high-contrast) [class~="bg-[#FEC908]"] *,
+html.dark:not(.a11y-high-contrast) [class~="bg-[#fff2b8]"],
+html.dark:not(.a11y-high-contrast) [class~="bg-[#dcfce7]"],
+html.dark:not(.a11y-high-contrast) [class~="bg-[#d9f1e5]"],
+html.dark:not(.a11y-high-contrast) [class~="bg-[#fef3c7]"],
+html.dark:not(.a11y-high-contrast) [class~="bg-[#dff1f5]"],
+html.dark:not(.a11y-high-contrast) [class~="bg-[#ffe1c3]"],
+html.dark:not(.a11y-high-contrast) [class~="bg-[#e0f2fe]"],
+html.dark:not(.a11y-high-contrast) [class~="bg-[#ebfaf2]"],
+html.dark:not(.a11y-high-contrast) [class~="bg-[#e8f6ef]"] {
+  color: #111827;
+}
+
+html.dark:not(.a11y-high-contrast) .startin-brand-in {
+  color: #FEC908 !important;
+}
+
+/* Logo escura com fundo transparente ganha base clara elegante em temas escuros */
+html.dark img[src*="startin-logo-transparent.png"],
+html.a11y-high-contrast img[src*="startin-logo-transparent.png"] {
+  background-color: #ffffff;
+  border-radius: 1.25rem;
+  padding: 0.75rem 1rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================================================
+   MODO DE ACESSIBILIDADE: ALTO CONTRASTE PARA DEFICIENTES VISUAIS (WCAG AAA)
+   ========================================================================= */
+html.a11y-high-contrast {
+  color-scheme: dark;
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #000000;
+  --border: #ffffff;
+  --primary: #ffee00;
+  --primary-foreground: #000000;
+}
+
+html.a11y-high-contrast body,
+html.a11y-high-contrast .startin-app-shell,
+html.a11y-high-contrast .startin-sidebar,
+html.a11y-high-contrast .startin-header,
+html.a11y-high-contrast header,
+html.a11y-high-contrast section,
+html.a11y-high-contrast footer,
+html.a11y-high-contrast .startin-stat-card,
+html.a11y-high-contrast .startin-opp-card,
+html.a11y-high-contrast .startin-auth-card,
+html.a11y-high-contrast .startin-auth-hero {
+  background: #000000 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  backdrop-filter: none !important;
+}
+
+html.a11y-high-contrast [class~="bg-white"],
+html.a11y-high-contrast [class~="bg-[#ffffff]"],
+html.a11y-high-contrast [class~="bg-gray-50"],
+html.a11y-high-contrast [class~="bg-slate-50"],
+html.a11y-high-contrast [class~="bg-gray-100"],
+html.a11y-high-contrast [class~="bg-[#f8fafc]"],
+html.a11y-high-contrast [class~="bg-[#f9fafb]"],
+html.a11y-high-contrast [class~="bg-[#fcfdfe]"],
+html.a11y-high-contrast [class~="bg-[#f3f6f8]"],
+html.a11y-high-contrast [class~="bg-[#f3f5f6]"],
+html.a11y-high-contrast [class~="bg-[#111827]"],
+html.a11y-high-contrast [class~="bg-[#0d121f]"] {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.a11y-high-contrast [class*="border"],
+html.a11y-high-contrast .startin-stat-card,
+html.a11y-high-contrast .startin-opp-card,
+html.a11y-high-contrast .startin-auth-card {
+  border-color: #ffffff !important;
+}
+
+html.a11y-high-contrast .startin-stat-card,
+html.a11y-high-contrast .startin-opp-card,
+html.a11y-high-contrast .startin-auth-card,
+html.a11y-high-contrast input,
+html.a11y-high-contrast select,
+html.a11y-high-contrast textarea {
+  border: 2px solid #ffffff !important;
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.a11y-high-contrast a,
+html.a11y-high-contrast h1,
+html.a11y-high-contrast h2,
+html.a11y-high-contrast h3,
+html.a11y-high-contrast h4,
+html.a11y-high-contrast .startin-brand-in {
+  color: #ffee00 !important;
+}
+
+html.a11y-high-contrast a {
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+}
+
+html.a11y-high-contrast p,
+html.a11y-high-contrast span,
+html.a11y-high-contrast label,
+html.a11y-high-contrast li {
+  color: #ffffff;
+}
+
+html.a11y-high-contrast button {
+  border: 2px solid #ffee00 !important;
+}
+
+html.a11y-high-contrast .startin-btn-primary,
+html.a11y-high-contrast [class~="bg-[#FEC908]"] {
+  background-color: #ffee00 !important;
+  color: #000000 !important;
+  border: 2px solid #ffffff !important;
+  font-weight: 900 !important;
+}
+
+html.a11y-high-contrast .startin-btn-primary *,
+html.a11y-high-contrast [class~="bg-[#FEC908]"] * {
+  color: #000000 !important;
+}
+
+html.a11y-high-contrast [class~="bg-[#d71920]"] {
+  background-color: #b91c1c !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+html.a11y-high-contrast [class~="bg-[#d71920]"] * {
+  color: #ffffff !important;
+}
+
+html.a11y-high-contrast *:focus-visible {
+  outline: 4px solid #ffee00 !important;
+  outline-offset: 2px !important;
+}

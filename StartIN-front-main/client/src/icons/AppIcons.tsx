@@ -1,5 +1,7 @@
 import React from "react";
 import {
+  Accessibility,
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
   ArrowUpDown,
@@ -15,6 +17,7 @@ import {
   ChevronRight,
   CircleHelp,
   Compass,
+  Contrast,
   Copy,
   Download,
   ExternalLink,
@@ -32,11 +35,13 @@ import {
   Mail,
   MapPin,
   Menu,
+  Moon,
   MoreHorizontal,
   Paperclip,
   Pencil,
   Phone,
   Plus,
+  RotateCcw,
   Search,
   Send,
   Settings as SettingsIcon,
@@ -44,6 +49,7 @@ import {
   SlidersHorizontal,
   Sparkles,
   Star,
+  Sun,
   Target,
   Trash2,
   TrendingUp,
@@ -52,6 +58,8 @@ import {
   Users,
   X,
   Zap,
+  ZoomIn,
+  ZoomOut,
 } from "lucide-react";
 
 export interface IconProps extends React.SVGProps<SVGSVGElement> {
@@ -98,6 +106,8 @@ export const StartupRocket = Rocket;
 // ÍCONES PADRÃO RESTAURADOS (LUCIDE ORIGINAL COM STROKE LIMPO)
 // =========================================================================
 export {
+  Accessibility,
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
   ArrowUpDown,
@@ -113,6 +123,7 @@ export {
   ChevronRight,
   CircleHelp,
   Compass,
+  Contrast,
   Copy,
   Download,
   ExternalLink,
@@ -130,11 +141,13 @@ export {
   Mail,
   MapPin,
   Menu,
+  Moon,
   MoreHorizontal,
   Paperclip,
   Pencil,
   Phone,
   Plus,
+  RotateCcw,
   Search,
   Send,
   SettingsIcon,
@@ -142,6 +155,7 @@ export {
   SlidersHorizontal,
   Sparkles,
   Star,
+  Sun,
   Target,
   Trash2,
   TrendingUp,
@@ -150,6 +164,8 @@ export {
   Users,
   X,
   Zap,
+  ZoomIn,
+  ZoomOut,
 };
 
 // Aliases de compatibilidade para toda a plataforma

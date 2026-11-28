@@ -16,7 +16,8 @@ import {
   UserRound,
   X,
 } from "@/icons";
-import { AiPromptTutorialGuide, BackButton, Field, LocationField, PageTitle, PrimaryButton } from "@/components/startin/CommonUI";
+import { AppearanceAndA11yCard } from "@/components/startin/AccessibilityControls";
+import { AiPromptTutorialGuide, BackButton, DeleteAccountModal, Field, LocationField, PageTitle, PrimaryButton } from "@/components/startin/CommonUI";
 import {
   api,
   clearSession,
@@ -291,6 +292,7 @@ export function SettingsPage({
           </button>
         ))}
       </div>
+      <AppearanceAndA11yCard />
       <section className="mt-5 rounded-2xl border border-[#e2e7eb] bg-white p-6">
         <div className="flex items-center justify-between">
           <h2 className="text-base font-extrabold text-[#123b62]">Preferências rápidas</h2>
@@ -896,14 +898,25 @@ export function SubSettings({
     }
   };
 
-  const handleDeleteAccount = async () => {
-    if (session?.userId) {
-      try {
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
+  const [deletingAccount, setDeletingAccount] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
+
+  const handleConfirmDeleteAccount = async () => {
+    setDeletingAccount(true);
+    setDeleteError("");
+    try {
+      if (session?.userId) {
         await api.deleteUser(session.userId);
-      } catch {}
+      }
+      setConfirmDeleteOpen(false);
+      clearSession();
+      go("login");
+    } catch (err: any) {
+      setDeleteError(err?.message || "Não foi possível excluir a conta agora. Tente novamente.");
+    } finally {
+      setDeletingAccount(false);
     }
-    clearSession();
-    go("login");
   };
 
   const handleSaveMatchingPreferences = async () => {
@@ -1486,22 +1499,6 @@ export function SubSettings({
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <PrimaryButton onClick={handleSaveAccount}>
-                Salvar dados da conta e da startup <Check size={15} />
-              </PrimaryButton>
-              {accountSavedMsg && (
-                <span className="text-xs font-bold text-emerald-700">
-                  ✓ {accountSavedMsg}
-                </span>
-              )}
-              {accountErrorMsg && (
-                <span className="text-xs font-bold text-red-600">
-                  ✕ {accountErrorMsg}
-                </span>
-              )}
-            </div>
-
             <div className="mt-9 border-t border-[#edf0f2] pt-7">
               <h2 className="text-base font-extrabold text-[#111827]">Segurança</h2>
               <p className="mt-4 mb-3 text-xs text-[#768692]">Senha de acesso · ••••••••••••</p>
@@ -1515,13 +1512,46 @@ export function SubSettings({
               <p className="mt-3 text-xs text-[#768692]">
                 Essa ação remove permanentemente os dados desta conta e do perfil associado.
               </p>
-              <button
-                onClick={handleDeleteAccount}
-                className="mt-4 rounded-lg bg-[#d71920] px-5 py-3 text-xs font-bold text-white hover:bg-[#b8141a]"
-              >
-                Excluir conta
-              </button>
+
+              {(accountSavedMsg || accountErrorMsg) && (
+                <div className="mt-4">
+                  {accountSavedMsg && (
+                    <span className="text-xs font-bold text-emerald-700">
+                      ✓ {accountSavedMsg}
+                    </span>
+                  )}
+                  {accountErrorMsg && (
+                    <span className="text-xs font-bold text-red-600">
+                      ✕ {accountErrorMsg}
+                    </span>
+                  )}
+                </div>
+              )}
+
+              <div className="mt-4 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDeleteError("");
+                    setConfirmDeleteOpen(true);
+                  }}
+                  className="self-start rounded-lg bg-[#d71920] px-5 py-3 text-xs font-bold text-white hover:bg-[#b8141a]"
+                >
+                  Excluir conta
+                </button>
+                <PrimaryButton onClick={handleSaveAccount}>
+                  Salvar dados da conta e da startup <Check size={15} />
+                </PrimaryButton>
+              </div>
             </div>
+
+            <DeleteAccountModal
+              open={confirmDeleteOpen}
+              loading={deletingAccount}
+              error={deleteError}
+              onCancel={() => setConfirmDeleteOpen(false)}
+              onConfirm={handleConfirmDeleteAccount}
+            />
           </>
         )}
 

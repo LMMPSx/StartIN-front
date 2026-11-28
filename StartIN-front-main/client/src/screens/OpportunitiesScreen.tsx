@@ -30,6 +30,7 @@ import {
   formatOppType,
   getBadgeColorByType,
   getInitials,
+  isOpportunityExpiredClient,
 } from "@/utils/formatters";
 
 const LEGACY_GLOBAL_SAVED_OPPS_KEY = "startin-saved-opps";
@@ -179,18 +180,16 @@ function buildForYouCacheKey(
 
 const DEEP_EDITAL_FALLBACKS: Record<string, string> = {
   fapesp: "https://fapesp.br/pipe/normas/",
-  finep: "https://legacy.finep.gov.br/images/a-finep/EFPC/19_12_2025_EFPC_Edital_Rerratificado.pdf",
+  finep: "https://www.finep.gov.br/e/chamada-publica/222684/1060720",
   inova: "https://inovastartups.com.br/edital-inova-6a-edicao.pdf",
   faperj: "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
   fapemig: "https://api.site.fapemig.br/wp-content/uploads/2026-10-09__195__12819__sei_150716523_edital_fapemig_sede___018_2026___hubmg_gov__Am0Er84Q.pdf",
   centelha: "https://www.fapeal.br/wp-content/uploads/2026/10/V.03.-Edital-FAPEAL-no-06.2026-Centelha-3-AL-2a-Retificacao_resulatdo-Fase-1-em-13.11.2026.pdf",
   fapeal: "https://www.fapeal.br/wp-content/uploads/2026/10/V.03.-Edital-FAPEAL-no-06.2026-Centelha-3-AL-2a-Retificacao_resulatdo-Fase-1-em-13.11.2026.pdf",
-  "porto digital": "https://portodigital.org/noticia/recnplay-capitulo-saude-conecta-os-ecossistemas-de-saude-e-tecnologia-do-recife-confira-a-programacao/",
-  recnplay: "https://recnplay.pe/recnplay-estreia-programacao-de-cinema-de-rua-com-mais-de-30-curtas-pernambucanos-e-o-agente-secreto/",
-  "rec'n'play": "https://recnplay.pe/recnplay-estreia-programacao-de-cinema-de-rua-com-mais-de-30-curtas-pernambucanos-e-o-agente-secreto/",
+  "porto digital": "https://portodigital.org/eventos/",
   gramado: "https://gramadosummit.com/lp-startup",
   "web summit": "https://rio.websummit.com/pt-br/startups/pitch/",
-  "startup summit": "https://www.startupsummit.com.br/ingressos",
+  "startup summit": "https://www.startupsummit.com.br/",
 };
 
 function isBareHomepageOrListing(rawUrl: string): boolean {
@@ -353,6 +352,7 @@ export function Opportunities({
 
         const formatted: OpportunityItem[] = rawOpps
           .filter((o) => (o.type || "").toUpperCase() !== "SERVICO")
+          .filter((o) => !isOpportunityExpiredClient(o.meta || o.metaInfo, o.title, o.status))
           .map((o) => {
             const matched =
               matchByOppKey.get(String(o.id)) ||
@@ -368,7 +368,7 @@ export function Opportunities({
               short: o.shortDescription || o.short || o.description,
               description: o.description,
               match: calculatedScore,
-              meta: o.meta || o.metaInfo || "Prazo 15/10/2026 · Brasil · Remoto",
+              meta: o.meta || o.metaInfo || "Inscrições abertas · Brasil · Remoto",
               tags: o.tags || "setor • tecnologia • objetivo",
               color: getBadgeColorByType(o.type, o.color),
               status: o.status,
@@ -805,10 +805,10 @@ export function OpportunityDetail({
     isCorporateOpportunity(item.type) || Boolean(item.companyId || item.companyName);
   const offeringCompanyName = item.companyName || "Empresa Alpha";
 
-  const metaParts = (item.meta || "Prazo 15/10/2026 · Brasil · Remoto")
+  const metaParts = (item.meta || "Inscrições abertas · Brasil · Remoto")
     .split("·")
     .map((s) => s.trim());
-  const deadlineText = (metaParts[0] || "15/10/2026").replace(/^Prazo\s+/i, "");
+  const deadlineText = (metaParts[0] || "Inscrições abertas").replace(/^Prazo\s+/i, "");
   const locationText = metaParts.length > 1 ? metaParts.slice(1).join(" · ") : "Brasil · Remoto";
   const modalityText =
     formattedType === "Edital"

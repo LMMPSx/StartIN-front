@@ -22,17 +22,17 @@ export function Logo({
       </div>
       <div>
         <div
-          className={`flex items-center text-[20px] font-black leading-none tracking-[-.04em] ${
+          className={`startin-brand-wordmark font-['DM_Sans',sans-serif] flex items-center text-[20px] font-black leading-none tracking-[-.04em] ${
             inverted ? "text-white" : "text-[#111827]"
           }`}
         >
           <span>Start</span>
-          <span className="text-[#FEC908]">In</span>
+          <span className="startin-brand-in text-[#FEC908]">In</span>
         </div>
         {!compact && (
           <div
-            className={`mt-0.5 max-w-[140px] text-[9.5px] font-medium leading-3 ${
-              inverted ? "text-gray-400" : "text-[#64748b]"
+            className={`startin-brand-tagline font-['DM_Sans',sans-serif] mt-0.5 max-w-[145px] text-[9.5px] font-semibold leading-3 ${
+              inverted ? "text-gray-400" : "text-[#475569]"
             }`}
           >
             Oportunidades que combinam com sua startup.

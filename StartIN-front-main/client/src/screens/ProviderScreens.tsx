@@ -42,6 +42,7 @@ import {
 import {
   AiPromptTutorialGuide,
   BackButton,
+  DeleteAccountModal,
   Field,
   LocationField,
   PageTitle,
@@ -51,6 +52,7 @@ import {
 import {
   api,
   applyFreeTierFilter,
+  clearSession,
   getSession,
   isProUser,
   saveSession,
@@ -4383,7 +4385,27 @@ export function ProviderProfileScreen({
   const [aiEnhanced, setAiEnhanced] = useState(false);
   const [aiExtractedTags, setAiExtractedTags] = useState<string[]>([]);
   const [customTagInput, setCustomTagInput] = useState("");
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
+  const [deletingAccount, setDeletingAccount] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
   const fileInputRef = React.useRef<HTMLInputElement>(null);
+
+  const handleConfirmDeleteAccount = async () => {
+    setDeletingAccount(true);
+    setDeleteError("");
+    try {
+      if (session?.userId) {
+        await api.deleteUser(session.userId);
+      }
+      setConfirmDeleteOpen(false);
+      clearSession();
+      go("login");
+    } catch (err: any) {
+      setDeleteError(err?.message || "Não foi possível excluir a conta agora. Tente novamente.");
+    } finally {
+      setDeletingAccount(false);
+    }
+  };
 
   const effectiveCategory =
     selectedCategory === "Outro"
@@ -5200,11 +5222,35 @@ export function ProviderProfileScreen({
           </div>
         </div>
 
-        <div className="mt-9 flex justify-end border-t border-[#edf0f2] pt-6">
-          <PrimaryButton disabled={saving} onClick={handleSave}>
-            {saving ? "Salvando alterações..." : "Salvar perfil de prestador"} <Check size={16} />
-          </PrimaryButton>
+        <div className="mt-9 border-t border-[#edf0f2] pt-7">
+          <h2 className="text-base font-extrabold text-[#111827]">Excluir conta</h2>
+          <p className="mt-2 text-xs text-[#768692]">
+            Essa ação remove permanentemente os dados desta conta e do perfil de prestador associado.
+          </p>
+          <div className="mt-4 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <button
+              type="button"
+              onClick={() => {
+                setDeleteError("");
+                setConfirmDeleteOpen(true);
+              }}
+              className="self-start rounded-lg bg-[#d71920] px-5 py-3 text-xs font-bold text-white hover:bg-[#b8141a]"
+            >
+              Excluir conta
+            </button>
+            <PrimaryButton disabled={saving} onClick={handleSave}>
+              {saving ? "Salvando alterações..." : "Salvar perfil de prestador"} <Check size={16} />
+            </PrimaryButton>
+          </div>
         </div>
+
+        <DeleteAccountModal
+          open={confirmDeleteOpen}
+          loading={deletingAccount}
+          error={deleteError}
+          onCancel={() => setConfirmDeleteOpen(false)}
+          onConfirm={handleConfirmDeleteAccount}
+        />
       </section>
     </>
   );
