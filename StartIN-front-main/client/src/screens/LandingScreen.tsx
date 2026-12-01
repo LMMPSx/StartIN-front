@@ -39,22 +39,22 @@ export function LandingScreen({
   };
 
   const topBarTypography =
-    "font-['DM_Sans',sans-serif] text-[13px] xl:text-[14px] font-black tracking-[-.03em] text-[#111827] whitespace-nowrap";
+    "font-['DM_Sans',sans-serif] text-[12px] sm:text-[13px] xl:text-[14px] font-black tracking-[-.03em] text-[#111827] whitespace-nowrap";
 
   return (
-    <div className="min-h-screen bg-[#0d121f] text-white selection:bg-[#FEC908] selection:text-[#111827]">
+    <div className="min-h-screen overflow-x-clip bg-[#0d121f] text-white selection:bg-[#FEC908] selection:text-[#111827]">
       {/* =====================================================================
           HEADER FIXO / NAVEGAÇÃO SUPERIOR (LOGO + TEXTOS À ESQUERDA · AÇÕES À DIREITA)
       ===================================================================== */}
       <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-md shadow-xs">
-        <div className="flex h-20 w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-6 lg:gap-8">
+        <div className="flex h-16 sm:h-20 w-full items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-3 sm:gap-6 lg:gap-8">
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
               className="flex shrink-0 items-center gap-3 transition hover:opacity-90"
             >
-              <Logo />
+              <Logo compactOnMobile />
             </button>
 
             <nav className="hidden items-center gap-5 xl:gap-7 lg:flex">
@@ -76,20 +76,20 @@ export function LandingScreen({
             </nav>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             <button
               type="button"
               onClick={() => go("login")}
-              className={`${topBarTypography} rounded-xl px-3.5 py-2.5 transition hover:bg-slate-100`}
+              className={`${topBarTypography} rounded-lg sm:rounded-xl px-2.5 py-2 sm:px-3.5 sm:py-2.5 transition hover:bg-slate-100`}
             >
               Fazer login
             </button>
             <button
               type="button"
               onClick={() => handleStartSignup("STARTUP")}
-              className={`${topBarTypography} flex items-center gap-2 rounded-xl bg-[#FEC908] px-4 py-2.5 shadow-xs transition hover:bg-[#fed338] hover:shadow-sm`}
+              className={`${topBarTypography} flex items-center gap-1 sm:gap-2 rounded-lg sm:rounded-xl bg-[#FEC908] px-3 py-2 sm:px-4 sm:py-2.5 shadow-xs transition hover:bg-[#fed338] hover:shadow-sm`}
             >
-              Cadastre-se <ArrowRight size={14} />
+              Cadastre-se <ArrowRight size={14} className="shrink-0" />
             </button>
           </div>
         </div>
@@ -132,25 +132,25 @@ export function LandingScreen({
               A <strong className="font-bold text-[#111827]">StartIn</strong> foi criada para erradicar o atrito da inovação. Reunimos editais públicos de fomento, desafios de POC corporativa, programas de aceleração e eventos em uma única vitrine inteligente, com um motor de IA auditado que avalia área, tecnologia e maturidade técnica real.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-8 sm:mt-9 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-4">
               <button
                 type="button"
                 onClick={() => handleStartSignup("STARTUP")}
-                className="flex items-center gap-2.5 rounded-xl bg-[#FEC908] px-6 py-3.5 text-sm font-extrabold text-[#111827] shadow-sm transition hover:scale-[1.02] hover:bg-[#fed338] hover:shadow-md"
+                className="flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl bg-[#FEC908] px-5 py-3.5 sm:px-6 text-sm font-extrabold text-[#111827] shadow-sm transition hover:scale-[1.02] hover:bg-[#fed338] hover:shadow-md"
               >
                 <Rocket size={17} /> Cadastrar minha Startup
               </button>
               <button
                 type="button"
                 onClick={() => handleStartSignup("COMPANY")}
-                className="flex items-center gap-2.5 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-slate-800 shadow-xs transition hover:bg-slate-50 hover:border-slate-400"
+                className="flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl border border-slate-300 bg-white px-5 py-3.5 sm:px-6 text-sm font-bold text-slate-800 shadow-xs transition hover:bg-slate-50 hover:border-slate-400"
               >
                 <Building2 size={17} /> Sou uma Empresa Contratante
               </button>
               <button
                 type="button"
                 onClick={() => handleStartSignup("PROVIDER")}
-                className="flex items-center gap-2.5 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-slate-800 shadow-xs transition hover:bg-slate-50 hover:border-slate-400"
+                className="flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl border border-slate-300 bg-white px-5 py-3.5 sm:px-6 text-sm font-bold text-slate-800 shadow-xs transition hover:bg-slate-50 hover:border-slate-400"
               >
                 <Briefcase size={17} /> Sou um Prestador de Serviços
               </button>
@@ -370,11 +370,11 @@ export function LandingScreen({
             </p>
 
             {/* Toggle Startup / Empresa / Prestador */}
-            <div className="mt-8 inline-flex flex-wrap justify-center rounded-xl border border-white/15 bg-white/5 p-1.5">
+            <div className="mt-8 flex sm:inline-flex flex-wrap justify-center gap-1 rounded-xl border border-white/15 bg-white/5 p-1.5">
               <button
                 type="button"
                 onClick={() => setActiveTab("startup")}
-                className={`flex items-center gap-2 rounded-lg px-5 py-2.5 text-xs font-extrabold transition ${
+                className={`flex items-center gap-1.5 sm:gap-2 rounded-lg px-3.5 py-2 sm:px-5 sm:py-2.5 text-xs font-extrabold transition ${
                   activeTab === "startup"
                     ? "bg-[#FEC908] text-[#111827] shadow-sm"
                     : "text-gray-300 hover:text-white"
@@ -385,7 +385,7 @@ export function LandingScreen({
               <button
                 type="button"
                 onClick={() => setActiveTab("company")}
-                className={`flex items-center gap-2 rounded-lg px-5 py-2.5 text-xs font-extrabold transition ${
+                className={`flex items-center gap-1.5 sm:gap-2 rounded-lg px-3.5 py-2 sm:px-5 sm:py-2.5 text-xs font-extrabold transition ${
                   activeTab === "company"
                     ? "bg-[#FEC908] text-[#111827] shadow-sm"
                     : "text-gray-300 hover:text-white"
@@ -396,7 +396,7 @@ export function LandingScreen({
               <button
                 type="button"
                 onClick={() => setActiveTab("provider")}
-                className={`flex items-center gap-2 rounded-lg px-5 py-2.5 text-xs font-extrabold transition ${
+                className={`flex items-center gap-1.5 sm:gap-2 rounded-lg px-3.5 py-2 sm:px-5 sm:py-2.5 text-xs font-extrabold transition ${
                   activeTab === "provider"
                     ? "bg-[#FEC908] text-[#111827] shadow-sm"
                     : "text-gray-300 hover:text-white"
@@ -824,25 +824,25 @@ export function LandingScreen({
           <p className="mt-4 text-sm leading-6 text-gray-300 md:text-base">
             Cadastre-se gratuitamente em menos de 3 minutos e descubra agora quais editais, empresas e oportunidades têm match imediato com seu negócio.
           </p>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-8 sm:mt-9 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-4">
             <button
               type="button"
               onClick={() => handleStartSignup("STARTUP")}
-              className="flex items-center gap-2 rounded-xl bg-[#FEC908] px-7 py-3.5 text-sm font-extrabold text-[#111827] shadow-lg transition hover:scale-[1.02] hover:bg-[#fed338]"
+              className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#FEC908] px-6 py-3.5 sm:px-7 text-sm font-extrabold text-[#111827] shadow-lg transition hover:scale-[1.02] hover:bg-[#fed338]"
             >
               Começar como Startup <ArrowRight size={16} />
             </button>
             <button
               type="button"
               onClick={() => handleStartSignup("COMPANY")}
-              className="flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white/15"
+              className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3.5 sm:px-7 text-sm font-bold text-white transition hover:bg-white/15"
             >
               Começar como Empresa <Building2 size={16} />
             </button>
             <button
               type="button"
               onClick={() => handleStartSignup("PROVIDER")}
-              className="flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-white/15"
+              className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3.5 sm:px-7 text-sm font-bold text-white transition hover:bg-white/15"
             >
               Começar como Prestador <Briefcase size={16} />
             </button>

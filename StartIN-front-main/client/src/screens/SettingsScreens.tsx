@@ -699,7 +699,7 @@ export function SubSettings({
         })
         .catch(() => {});
     }
-  }, [screen, notifFilter]);
+  }, [screen]);
 
   const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

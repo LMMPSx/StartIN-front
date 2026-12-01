@@ -116,6 +116,7 @@ export function saveSession(session: UserSession): void {
 export function clearSession(): void {
   localStorage.removeItem(SESSION_KEY);
   localStorage.removeItem("startin-auth");
+  invalidateApiCache();
 }
 
 export interface OpportunityItem {
@@ -460,7 +461,64 @@ export interface NotificationItem {
   targetId?: string;
 }
 
+/**
+ * Cache curto de leituras (GET) + deduplicação de requisições simultâneas.
+ * Evita que cada troca de tela dispare novamente as mesmas consultas ao backend,
+ * reduzindo o tráfego e permitindo que o servidor hiberne quando não há atividade real.
+ * Qualquer escrita (POST/PUT/PATCH/DELETE) limpa o cache para manter os dados sempre corretos.
+ */
+const GET_CACHE_TTL_MS = 180_000;
+const GET_CACHE_MAX_ENTRIES = 80;
+const getCache = new Map<string, { at: number; data: unknown }>();
+const inflightGets = new Map<string, Promise<unknown>>();
+
+export function invalidateApiCache(): void {
+  getCache.clear();
+}
+
+function cloneCached<T>(data: T): T {
+  try {
+    return typeof structuredClone === "function" ? structuredClone(data) : data;
+  } catch {
+    return data;
+  }
+}
+
 async function request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
+  const method = (options.method || "GET").toUpperCase();
+  if (method !== "GET") {
+    try {
+      return await rawRequest<T>(endpoint, options);
+    } finally {
+      invalidateApiCache();
+    }
+  }
+
+  const cacheKey = `${getSession()?.userId ?? "anon"}|${endpoint}`;
+  const cached = getCache.get(cacheKey);
+  if (cached && Date.now() - cached.at < GET_CACHE_TTL_MS) {
+    return cloneCached(cached.data as T);
+  }
+  const pending = inflightGets.get(cacheKey);
+  if (pending) return pending.then((d) => cloneCached(d as T));
+
+  const promise = rawRequest<T>(endpoint, options)
+    .then((data) => {
+      if (getCache.size >= GET_CACHE_MAX_ENTRIES) {
+        const oldestKey = getCache.keys().next().value;
+        if (oldestKey !== undefined) getCache.delete(oldestKey);
+      }
+      getCache.set(cacheKey, { at: Date.now(), data });
+      return data;
+    })
+    .finally(() => {
+      inflightGets.delete(cacheKey);
+    });
+  inflightGets.set(cacheKey, promise);
+  return promise.then((d) => cloneCached(d));
+}
+
+async function rawRequest<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const url = `${API_BASE_URL}${endpoint}`;
   const session = getSession();
   const headers: Record<string, string> = {

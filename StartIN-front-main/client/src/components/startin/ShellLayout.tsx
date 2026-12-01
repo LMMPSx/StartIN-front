@@ -417,25 +417,30 @@ export function AppShell({
         onLogout={onLogout}
       />
       <div className="lg:pl-[248px]">
-        <header className="startin-header px-5 md:px-9">
-          <div className="flex items-center gap-3">
-            <button onClick={() => setMenu(true)} className="rounded-lg p-2 text-[#687681] lg:hidden">
+        <header className="startin-header px-3.5 sm:px-5 md:px-9">
+          <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              aria-label="Abrir menu"
+              onClick={() => setMenu(true)}
+              className="shrink-0 rounded-lg p-2 text-[#687681] lg:hidden"
+            >
               <Menu size={20} />
             </button>
-            <div className="flex items-center gap-2 text-xs text-[#8b959e]">
+            <div className="flex min-w-0 items-center gap-1.5 sm:gap-2 text-xs text-[#8b959e]">
               <button
                 type="button"
                 onClick={() => go("dashboard")}
-                className="font-semibold text-gray-500 transition hover:text-[#111827]"
+                className="hidden shrink-0 font-semibold text-gray-500 transition hover:text-[#111827] sm:inline"
               >
                 StartIn
               </button>
-              <span>/</span>
-              <span className="font-bold text-[#111827]">{breadcrumbLabel}</span>
+              <span className="hidden sm:inline">/</span>
+              <span className="truncate font-bold text-[#111827]">{breadcrumbLabel}</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             <div
               className="relative"
               onMouseEnter={handleNotifMouseEnter}
@@ -459,7 +464,7 @@ export function AppShell({
               </button>
 
               {notifPreviewOpen && (
-                <div className="absolute right-0 top-11 z-50 w-80 overflow-hidden rounded-2xl border border-[#e3e8ec] bg-white shadow-xl">
+                <div className="absolute right-0 top-11 z-50 w-[min(20rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-[#e3e8ec] bg-white shadow-xl">
                   <div className="flex items-center justify-between border-b border-[#edf1f4] bg-[#f8fafc] px-4 py-3">
                     <span className="text-xs font-extrabold text-[#111827]">
                       Últimas notificações
@@ -563,7 +568,7 @@ export function AppShell({
               </button>
 
               {profileMenuOpen && (
-                <div className="absolute right-0 top-12 z-50 w-64 overflow-hidden rounded-2xl border border-[#e3e8ec] bg-white shadow-xl">
+                <div className="absolute right-0 top-12 z-50 w-[min(16rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-[#e3e8ec] bg-white shadow-xl">
                   <div className="flex items-center gap-3 border-b border-[#edf1f4] bg-[#f8fafc] px-4 py-3.5">
                     {avatarUrl ? (
                       <img

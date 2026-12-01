@@ -381,12 +381,25 @@ export default function Home() {
         api
           .getProfile(startupId)
           .then((p) => {
-            if (p) {
-              setProfile(p);
-              refreshNotifications({ startupId: p.id || startupId, role: "STARTUP" });
-            }
+            if (p) setProfile(p);
           })
           .catch(() => {});
+
+        refreshNotifications({ startupId, role: "STARTUP" });
+
+        api
+          .getMatches(startupId)
+          .then((m) => {
+            if (Array.isArray(m)) {
+              if (m.length > 0) setMatchesCount(m.length);
+              refreshSavedCount(m, startupId);
+            } else {
+              refreshSavedCount(undefined, startupId);
+            }
+          })
+          .catch(() => {
+            refreshSavedCount(undefined, startupId);
+          });
       } else if (userId) {
         api
           .getProfileByUser(userId)
@@ -400,7 +413,10 @@ export default function Home() {
               if (p.id) {
                 api
                   .getMatches(p.id)
-                  .then((m) => refreshSavedCount(m, p.id))
+                  .then((m) => {
+                    if (Array.isArray(m) && m.length > 0) setMatchesCount(m.length);
+                    refreshSavedCount(m, p.id);
+                  })
                   .catch(() => refreshSavedCount(undefined, p.id));
               }
             }
@@ -409,22 +425,6 @@ export default function Home() {
       } else {
         setProfile(null);
       }
-
-      refreshNotifications({ startupId, role: "STARTUP" });
-
-      api
-        .getMatches(startupId)
-        .then((m) => {
-          if (Array.isArray(m)) {
-            if (m.length > 0) setMatchesCount(m.length);
-            refreshSavedCount(m, startupId);
-          } else {
-            refreshSavedCount(undefined, startupId);
-          }
-        })
-        .catch(() => {
-          refreshSavedCount(undefined, startupId);
-        });
     } else {
       setProfile(null);
       setProviderProfile(null);
@@ -436,12 +436,10 @@ export default function Home() {
         api
           .getCompany(companyId)
           .then((c) => {
-            if (c) {
-              setCompanyProfile(c);
-              refreshNotifications({ companyId: c.id || companyId, role: "COMPANY" });
-            }
+            if (c) setCompanyProfile(c);
           })
           .catch(() => {});
+        refreshNotifications({ companyId, role: "COMPANY" });
       } else if (userId) {
         api
           .getCompanyByUser(userId)
@@ -458,10 +456,8 @@ export default function Home() {
       } else {
         setCompanyProfile(null);
       }
-
-      refreshNotifications({ companyId, role: "COMPANY" });
     }
-  }, [authVersion, screen, refreshNotifications]);
+  }, [authVersion]);
 
   const handleLogout = () => {
     try {

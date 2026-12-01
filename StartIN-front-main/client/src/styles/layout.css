@@ -40,6 +40,7 @@
 /* AppShell & Sidebar */
 .startin-app-shell {
   min-height: 100vh;
+  overflow-x: clip;
   background-color: var(--background);
   color: var(--foreground);
 }
